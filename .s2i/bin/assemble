@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+# Default Ruby builder step (copy sources + bundle install)
+/usr/libexec/s2i/assemble
+
+echo "---> Building Jekyll site..."
+cd /opt/app-root/src
+JEKYLL_ENV=production bundle exec jekyll build
